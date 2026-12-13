@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180">
+  <defs>
+    <clipPath id="clip1">
+      <rect x="20" y="30" width="0" height="24">
+        <animate id="type1" attributeName="width" from="0" to="300" dur="1.2s" begin="0.3s" fill="freeze"/>
+      </rect>
+    </clipPath>
+    <clipPath id="clip2">
+      <rect x="20" y="62" width="0" height="24">
+        <animate id="type2" attributeName="width" from="0" to="480" dur="1.6s" begin="type1.end+0.4s" fill="freeze"/>
+      </rect>
+    </clipPath>
+    <clipPath id="clip3">
+      <rect x="20" y="94" width="0" height="24">
+        <animate id="type3" attributeName="width" from="0" to="480" dur="1.6s" begin="type2.end+0.4s" fill="freeze"/>
+      </rect>
+    </clipPath>
+    <clipPath id="clip4">
+      <rect x="20" y="126" width="0" height="24">
+        <animate id="type4" attributeName="width" from="0" to="340" dur="1.2s" begin="type3.end+0.4s" fill="freeze"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="179" rx="10" fill="#0d1117" stroke="#00ff9c"/>
+  <g font-family="'Fira Code', Consolas, monospace" font-size="15">
+    <text x="20" y="48" fill="#00ff9c" clip-path="url(#clip1)">$ sandbox --analyze sample.exe</text>
+    <text x="20" y="80" fill="#c9d1d9" clip-path="url(#clip2)">[+] static: PE header parsed, 3 suspicious imports</text>
+    <text x="20" y="112" fill="#ff0055" clip-path="url(#clip3)">[!] dynamic: CreateRemoteThread into explorer.exe</text>
+    <text x="20" y="144" fill="#a855f7" clip-path="url(#clip4)">[+] mapped: T1055 Process Injection</text>
+  </g>
+  <rect x="345" y="130" width="9" height="16" fill="#00ff9c" opacity="0">
+    <animate attributeName="opacity" values="1;0" dur="1s" begin="type4.end" repeatCount="indefinite" calcMode="discrete"/>
+  </rect>
+</svg>
